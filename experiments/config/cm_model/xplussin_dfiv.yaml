@@ -1,0 +1,39 @@
+feature_num : 8
+dims : 
+  - 50
+  - 50
+  - ${cm_model.feature_num}
+activations :
+  - osc
+  - gelu
+stds :
+ - 5
+ - 0.1
+ - 0.1
+out_act : null
+
+model:
+  _target_ : networks.features.DFIV
+  phi :
+    _target_ : networks.features.PhiOscillatory
+    dim_x : 1
+    rngs:
+      _target_: flax.nnx.Rngs
+      default : 0
+    dims : ${cm_model.dims}
+    stds : ${cm_model.stds}
+    activations : ${cm_model.activations}
+    bias : True
+    last_activation : ${cm_model.out_act}
+  mu:
+    _target_ : networks.features.MuOscillatory
+    dim_z : 1
+    rngs:
+      _target_: flax.nnx.Rngs
+      default: 1
+    dims : ${cm_model.dims}
+    stds : ${cm_model.stds}
+    activations : ${cm_model.activations}
+    bias : True
+    last_activation : ${cm_model.out_act}
+  

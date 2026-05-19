@@ -1,0 +1,25 @@
+experiment_name : null
+
+override hydra/job_logging: colorlog
+override hydra/hydra_logging: colorlog
+
+
+dir_suffix : ${experiment_name}/dsprites/${hydra:runtime.choices.cm_model}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+multirun_dir_suffix : ${experiment_name}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+multirun_subdir : dsprites/${hydra:runtime.choices.cm_model}/n_features_${cm_model.feature_num}/reg_weight_${loss.reg_weight}/reg_delta_${list_to_str_resolver:${loss.reg_delta.object}}/${hydra.job.num}
+
+hydra: 
+  run:
+    dir: experiments/outputs/${dir_suffix}
+  sweep:
+    dir: experiments/multirun/${multirun_dir_suffix}
+    subdir: ${multirun_subdir}
+    
+defaults:
+  - dataset_zxy : dsprites
+  - cm_model: dsprites_multiperturbed
+  - loss : reg_feature_loss
+  - metrics : feature_reg_metrics
+  - optimization : reg_opt_dsprites
+  - logging : default_logging 
+  - _self_

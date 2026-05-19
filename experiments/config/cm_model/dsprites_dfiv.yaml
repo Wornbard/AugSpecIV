@@ -1,0 +1,32 @@
+feature_num : 32
+
+model:
+  _target_ : networks.features.DFIV
+  phi :
+    _target_ : networks.features.PhiDspriteDFIV
+    rngs : 
+      _target_ : flax.nnx.Rngs
+      default : 0
+    dims :
+     - 1024
+     - 512 
+     - 128
+     - ${cm_model.feature_num}
+    stds : null
+    bias : True
+    bn_momentum : 0.1
+    
+  mu :
+    _target_ : networks.features.MuDspriteDFIV
+    rngs : 
+      _target_ : flax.nnx.Rngs
+      default : 1
+    dims :
+     - 256
+     - 128 
+     - 128
+     - ${cm_model.feature_num}
+    stds : null
+    bias :  True 
+    bn_momentum : 0.1
+

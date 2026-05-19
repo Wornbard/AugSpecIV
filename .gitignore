@@ -1,0 +1,17 @@
+debug*
+**/__pycache__/
+.vscode/
+experiments/cache/*
+!experiments/cache/ncp_comparison/
+!experiments/cache/ncp_comparison/**
+experiments/cache/ncp_comparison/**/predictions.npz
+experiments/cache/ncp_comparison/**/*.err
+experiments/cache/ncp_comparison/**/*.out
+experiments/cache/ncp_comparison/**/final_models/
+experiments/cache/ncp_comparison/**/tensorboard/
+experiments/outputs/
+experiments/multirun/
+experiments/tensorboard
+experiments/datasets/d_10/sv_rate_gap
+data.lock
+*.log

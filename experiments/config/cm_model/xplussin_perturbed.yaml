@@ -1,0 +1,49 @@
+feature_num : 8
+dims : 
+  - 50
+  - 50
+  - ${cm_model.feature_num}
+activations :
+  - osc
+  - gelu
+stds :
+ - 5
+ - 0.1
+ - 0.1
+
+
+model:
+  _target_ : networks.features.PerturbedCM
+  phi :
+    _target_ : networks.features.PhiOscillatory
+    dim_x : 1
+    rngs:
+      _target_: flax.nnx.Rngs
+      default : 0
+    dims : ${cm_model.dims}
+    stds : ${cm_model.stds}
+    activations : ${cm_model.activations}
+    bias : true
+  mu:
+    _target_ : networks.features.MuOscillatory
+    dim_z : 1
+    rngs:
+      _target_: flax.nnx.Rngs
+      default: 1
+    dims : ${cm_model.dims}
+    stds : ${cm_model.stds}
+    activations : ${cm_model.activations}
+    bias : true
+  linear:
+    _target_ : networks.features.GeneralLayer
+    dim_z : ${cm_model.feature_num}
+    dim_x : ${cm_model.feature_num}
+    rngs: None
+    weights:
+      _target_ : jax.numpy.eye
+      N : ${cm_model.feature_num}
+  a : 
+    _target_ : jax.numpy.full
+    shape : 
+    - ${cm_model.feature_num}
+    fill_value : 0.5

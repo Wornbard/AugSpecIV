@@ -1,0 +1,20 @@
+train_metrics:
+  _target_ : flax.nnx.MultiMetric
+  stage_one_loss:
+    _target_ : learning.metrics.StageOneLoss
+    lam_1 : ${loss.lam_1}
+  stage_two_loss:
+    _target_ : learning.metrics.StageTwoLoss
+    lam_2 : ${loss.lam_2}
+  norms:
+    _target_ : learning.metrics.ModelSquaredNorms
+
+test_metrics:
+  _target_ : flax.nnx.MultiMetric
+  stage_one_loss:
+    _target_ : learning.metrics.StageOneLoss
+    lam_1 : ${loss.lam_1}
+  stage_two_loss:
+    _target_ : learning.metrics.StageTwoLoss
+    lam_2 : ${loss.lam_2}
+

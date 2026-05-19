@@ -1,0 +1,18 @@
+experiment_name : ncp_learning
+
+override hydra/job_logging: colorlog
+override hydra/hydra_logging: colorlog
+hydra: 
+  run:
+    dir: experiments/outputs/${experiment_name}/${hydra:runtime.choices.datagen}/${hydra:runtime.choices.cm_model}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    
+defaults:
+  - datagen: laplace_data 
+  - cm_model: laplace_model
+  - loss : ncp_loss
+  - metrics : ncp_metrics
+  - optimization : ncp_optimization
+  - logging : default_logging
+  
+
+

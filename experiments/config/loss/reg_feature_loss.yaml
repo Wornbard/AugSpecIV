@@ -1,0 +1,10 @@
+_partial_ : true
+_target_ : learning.losses.regression_feature_model_loss
+onb_weight : 1e-6
+reg_weight : 1.0
+reg_delta : 
+  _target_ : jax.numpy.array
+  object:
+    - 0.05
+    - 0.2 
+center : false

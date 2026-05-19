@@ -1,0 +1,6 @@
+_target_: datasets.additive_confounding.ZXAdditiveConfData
+dim_z: 5
+dim_x: 5
+kwargs:
+  f_zx : 
+    _target_ : datasets.utils.identity

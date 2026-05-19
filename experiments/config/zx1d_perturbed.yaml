@@ -1,0 +1,25 @@
+experiment_name : perturbed_model_zx1d
+
+override hydra/job_logging: colorlog
+override hydra/hydra_logging: colorlog
+
+dir_suffix : ${experiment_name}/${hydra:runtime.choices.cm_model}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+multirun_dir_suffix : ${experiment_name}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+multirun_subdir : d_${dataset_zxy.d}/svs_${dataset_zxy.svs}/sz${dataset_zxy.key_z}sx${dataset_zxy.key_x}/cminmax_${dataset_zxy.cmin_to_max}/n_features_${cm_model.feature_num}/reg_weight_${loss.reg_weight}/reg_delta_${loss.reg_delta}/${hydra.job.num}
+
+hydra: 
+  run:
+    dir: experiments/outputs/${dir_suffix}
+  sweep:
+    dir: experiments/multirun/${multirun_dir_suffix}
+    subdir: ${multirun_subdir}
+  
+    
+defaults:
+  - dataset_zxy : true_cm_Y
+  - cm_model: xplussin_perturbed
+  - loss : reg_loss
+  - metrics : reg_metrics
+  - optimization : reg_opt_1d
+  - logging : default_logging
+  - _self_

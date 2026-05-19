@@ -1,0 +1,85 @@
+run:
+  name: ncp_joint_speciv_two_stage_5feat_noise0p2
+  run_dir: experiments/cache/ncp_comparison/ncp_joint_speciv_two_stage_5feat_noise0p2
+  python: python
+  save_final_models: false
+  save_predictions: false
+  tensorboard: false
+  force: false
+
+data:
+  d: 10
+  sv_rate: linear
+  svnorm: adaptive
+  sz: 1
+  sx: 0
+  train_n: 20000
+  val_n: 5000
+  holdout_n: 15000
+  noise_var: 0.2
+
+sweep:
+  svs: [0.1, 0.3, 0.5, 0.7, 0.9]
+  cmin_max: [0.2,0.4,0.6,0.8,1.0,1.2]
+
+model:
+  feature_num: 5
+  linear_layer: fixed_identity_diagonal
+  dims: [50, 50]
+  stds: [3.0, 0.3, 0.1]
+
+alignment:
+  enabled:
+  max_idx: 5
+  filter_svals: true
+  sv_eps: 1.0e-12
+
+training:
+  batch_size: 5000
+  log_every: 1000
+  early_stop_tol: 5000
+  early_stop_min_drop: 0.01
+  loss_jump_rel: 0.5
+  loss_jump_abs: 0.05
+  stop_on_loss_jump: true
+  joint_steps: 30000
+  speciv_steps: 30000
+  stage1_steps: 15000
+  stage2_steps: 15000
+  ortho_weight: 1.0e-4
+  joint_reg_weight: 1.0
+  joint_reg_delta: [0.5,1.0,3.0,5.0]
+  stage1_reg_delta: 1.0
+  seed: [1,2,3,4,5,6,7,8,9,10]
+
+learning_rates:
+  joint:
+    mu_lr: 1.0e-3
+    phi_lr: 1.0e-3
+    linear_lr: 1.0e-3
+    a_lr: 3.0e-3
+    grad_clip_norm: 1.0
+  speciv:
+    mu_lr: 1.0e-3
+    phi_lr: 1.0e-3
+    linear_lr: 1.0e-3
+    a_lr: 0.0
+    grad_clip_norm: 1.0
+  stage1:
+    mu_lr: 1.0e-3
+    phi_lr: 0.0
+    linear_lr: 0.0
+    a_lr: 1.0e-3
+    grad_clip_norm: 1.0
+  stage2:
+    mu_lr: 0.0
+    phi_lr: 3.0e-3
+    linear_lr: 0.0
+    a_lr: 0.0
+    grad_clip_norm: 1.0
+
+tsls:
+  selectors: [stagewise_robust, joint_grid]
+  eta_grid: [1.0e-9, 1.0e-8, 1.0e-7, 1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2]
+  n_splits: 5
+  improvement_fractions: [0.9, 0.95, 0.99, 1.0, 1.01, 1.05, 1.1]

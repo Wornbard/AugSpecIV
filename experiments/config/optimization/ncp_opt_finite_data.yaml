@@ -1,0 +1,34 @@
+
+training:
+  train_start_idx : 0
+  train_stop_idx : 100000
+  train_batch : 5000
+  train_steps : 20000
+
+  test_start_idx : 100000
+  test_stop_idx : 120000
+
+optimizer:
+  _target_ : learning.optimizer.submodule_optimizers
+  model : ${cm_model.model}
+  optimizer_dict:
+    mu : 
+      _target_ : optax.adamw
+      learning_rate : 0.0005
+      weight_decay : 0.01
+      b1 : 0.9
+      b2 : 0.99
+    phi : 
+      _target_ : optax.adamw
+      learning_rate : 0.0005
+      weight_decay : 0.01
+      b1 : 0.9
+      b2 : 0.99
+      
+    linear : 
+      _target_ : optax.adam
+      learning_rate : 0.0005
+      b1 : 0.9
+      b2 : 0.99
+
+

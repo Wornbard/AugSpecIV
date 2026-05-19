@@ -1,0 +1,15 @@
+size : 50000
+data:
+  _target_: datasets.utils.load_dsprites
+  dsprite_config :
+    test_size : 0
+    train_size : ${dataset_zxy.size}
+    batch_size : ${dataset_zxy.size}
+    seed : 1
+    unlabeled_size : 0
+    use_high_dim_obs : False
+  data_path : "speciv_dataset/"
+  use_sprite : "heart"
+  structural_func : null
+
+

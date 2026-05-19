@@ -1,0 +1,25 @@
+model:
+  _target_ : networks.features.CMOperator
+  phi:
+    _target_ : networks.features.Phi
+    dim_x : 1
+    rngs:
+      _target_: flax.nnx.Rngs
+      default : 0
+    dims : [120,120]
+  mu:
+    _target_ : networks.features.Mu
+    dim_z : 1
+    rngs:
+      _target_: flax.nnx.Rngs
+      default: 1
+    dims : [120,120]
+  linear:
+    _target_ : networks.features.DiagLayer
+    dim : 120
+    rngs:
+      _target_: flax.nnx.Rngs
+      default: 2
+
+    
+

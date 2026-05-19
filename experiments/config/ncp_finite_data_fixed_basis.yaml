@@ -1,0 +1,22 @@
+experiment_name : ncp_finite_data_fixed_basis
+
+override hydra/job_logging: colorlog
+override hydra/hydra_logging: colorlog
+dir_suffix : ${experiment_name}/d_${dataset.d}/svs_${dataset.svs}/sz${dataset.key_z}sx${dataset.key_x}/${hydra:runtime.choices.cm_model}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+multirun_dir_suffix : ${experiment_name}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+multirun_subdir : d_${dataset.d}/svs_${dataset.svs}/sz${dataset.key_z}sx${dataset.key_x}/${hydra:runtime.choices.cm_model}/${hydra.job.num}
+hydra: 
+  run:
+    dir: experiments/outputs/${dir_suffix}
+  sweep:
+    dir: experiments/multirun/${multirun_dir_suffix}
+    subdir: ${multirun_subdir}
+    
+defaults:
+  - dataset : zx_saved
+  - cm_model: sin_basis
+  - loss : ncp_loss
+  - metrics : ncp_metrics
+  - optimization : ncp_opt_finite_data
+  - logging : default_logging
+  

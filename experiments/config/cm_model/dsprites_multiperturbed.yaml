@@ -1,0 +1,55 @@
+feature_num : 32
+perturbation_rank : 2
+
+
+model:
+  _target_ : networks.features.PerturbedFeatureCM
+  phi :
+    _target_ : networks.features.PhiBN
+    dim_x: 4096
+    rngs : 
+      _target_ : flax.nnx.Rngs
+      default : 0
+    dims : 
+      - 1024
+      - 512
+      - 128
+      - ${cm_model.feature_num}
+    stds : null
+    bias : true
+    bn_momentum : 0.1
+  mu :
+    _target_ : networks.features.MuBN
+    dim_z : 3
+    rngs : 
+      _target_ : flax.nnx.Rngs
+      default : 1
+    dims : 
+      - 256
+      - 128
+      - 128
+      - ${cm_model.feature_num}
+    stds : null
+    bias : true
+    bn_momentum : 0.1
+  linear :
+    _target_ : networks.features.GeneralLayer
+    dim_x : ${cm_model.feature_num}
+    dim_z : ${cm_model.feature_num}
+    rngs : null
+    weights : 
+      _target_ : jax.numpy.eye
+      N : ${cm_model.feature_num}
+  a : 
+    _target_ : jax.numpy.full
+    shape : 
+    - ${cm_model.feature_num}
+    - ${cm_model.perturbation_rank}
+    fill_value : 0.125
+  fY : 
+    _target_ : networks.utils.moment_perturbations
+    rank : ${cm_model.perturbation_rank}
+
+
+
+

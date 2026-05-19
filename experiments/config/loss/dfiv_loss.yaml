@@ -1,0 +1,13 @@
+lam_1 : 1e-5
+lam_2 : 1e-5
+
+loss1:
+  _partial_ : true
+  _target_ : learning.losses.stage_one_loss
+  lam_1 : ${loss.lam_1}
+
+loss2:
+  _partial_ : true
+  _target_ : learning.losses.stage_two_loss
+  lam_1 : ${loss.lam_1}
+  lam_2 : ${loss.lam_2}

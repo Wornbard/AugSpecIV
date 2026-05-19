@@ -1,0 +1,49 @@
+
+training:
+  train_size : 100000
+  train_batch : 2000
+  train_key : 0
+  train_steps : 100000
+
+  test_size : 2000
+  test_key : 1
+
+optimizer:
+  _target_ : learning.optimizer.submodule_optimizers
+  model : ${cm_model.model}
+  optimizer_dict:
+    mu : 
+      _target_ : optax.adam
+      learning_rate : 
+        _target_ : learning.optimizer.periodic_scheduler
+        period_count : 3
+        period_residue : 0
+        period_len : 500
+        on_lr : 0.001
+        off_lr : 0.001
+      b1 : 0.9
+      b2 : 0.999
+    phi : 
+      _target_ : optax.adam
+      learning_rate : 
+        _target_ : learning.optimizer.periodic_scheduler
+        period_count : 3
+        period_residue : 1
+        period_len : 500
+        on_lr : 0.001
+        off_lr : 0.001
+      b1 : 0.9
+      b2 : 0.999
+    linear : 
+      _target_ : optax.adam
+      learning_rate : 
+        _target_ : learning.optimizer.periodic_scheduler
+        period_count : 3
+        period_residue : 2
+        period_len : 500
+        on_lr : 0.001
+        off_lr : 0.001
+      b1 : 0.9
+      b2 : 0.999
+
+

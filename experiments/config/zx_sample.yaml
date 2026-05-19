@@ -1,0 +1,31 @@
+experiment_name : zx_sample
+dir_suffix : ${experiment_name}/d_${d}/sv_rate${sv_rate}/svs_${svs}/svnorm_${sv_l1_normaliser}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+
+override hydra/job_logging: colorlog
+override hydra/hydra_logging: colorlog
+hydra: 
+  run:
+    dir: experiments/outputs/${dir_suffix}
+  sweep:
+    dir: experiments/multirun/${dir_suffix}
+    subdir: ${hydra.job.num}
+
+    
+defaults:
+  - logging : default_logging
+  
+
+
+d : 10
+UX_random_state : 0
+UZ_random_state : 1
+
+sv_rate : linear
+sv0 : 1.0
+svs : 0.1
+sv_l1_normaliser : adaptive
+jax_seed : 2
+sample_size : 150000
+ZX_save_dir : experiments/datasets/d_${d}/sv_rate_${sv_rate}/svs_${svs}/svnorm_${sv_l1_normaliser}/sz${UZ_random_state}sx${UX_random_state}
+

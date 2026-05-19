@@ -1,0 +1,50 @@
+feature_num : 64
+use_sn : true
+
+model:
+  _target_ : networks.features.PerturbedCM
+  phi :
+    _target_ : networks.features.PhiDspriteSpecIV
+    rngs : 
+      _target_ : flax.nnx.Rngs
+      default : 0
+    dims : 
+      - 1024
+      - 512
+      - 128
+      - ${cm_model.feature_num}
+    stds : null
+    bias : true
+    bn_momentum : 0.1
+    use_sn : ${cm_model.use_sn}
+  mu :
+    _target_ : networks.features.MuDspriteSpecIV
+    rngs : 
+      _target_ : flax.nnx.Rngs
+      default : 1
+    dims : 
+      - 256
+      - 128
+      - 128
+      - ${cm_model.feature_num}
+    stds : null
+    bias : true
+    bn_momentum : 0.1
+    use_sn : ${cm_model.use_sn}
+  linear :
+    _target_ : networks.features.GeneralLayer
+    dim_x : ${cm_model.feature_num}
+    dim_z : ${cm_model.feature_num}
+    rngs : null
+    weights : 
+      _target_ : jax.numpy.eye
+      N : ${cm_model.feature_num}
+  a : 
+    _target_ : jax.numpy.full
+    shape : 
+    - ${cm_model.feature_num}
+    fill_value : 0.125
+
+
+
+

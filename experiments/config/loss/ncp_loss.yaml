@@ -1,0 +1,5 @@
+_partial_ : true
+_target_ : learning.losses.ncp_model_loss
+gamma : 0.0000001
+center : true
+

@@ -1,0 +1,12 @@
+d : 10
+sv_rate : linear
+svs : 0.1
+key_x : 0
+key_z : 1
+sv_normalisation : adaptive
+
+path : experiments/datasets/d_${dataset.d}/sv_rate_${dataset.sv_rate}/svs_${dataset.svs}/svnorm_${dataset.sv_normalisation}/sz${dataset.key_z}sx${dataset.key_x}/ZX_sample.npy
+
+data:
+  _target_: datasets.utils.load_saved_ZX
+  path : ${dataset.path} 

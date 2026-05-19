@@ -1,0 +1,24 @@
+train_metrics:
+  _target_ : flax.nnx.MultiMetric
+  hs_loss : 
+    _target_ : learning.metrics.HS_metric
+    center : false
+  onb_loss : 
+    _target_ : learning.metrics.ONB_metric
+    center : false
+  linear_layer :
+    _target_ : learning.metrics.LinearLayerExtractor
+  grad_norm : 
+    _target_ : learning.metrics.GradSquaredNorms
+  weight_norm : 
+    _target_ : learning.metrics.ModelSquaredNorms
+
+
+test_metrics:
+  _target_ : flax.nnx.MultiMetric
+  hs_loss : 
+    _target_ : learning.metrics.HS_metric
+    center : false
+  onb_loss : 
+    _target_ : learning.metrics.ONB_metric
+    center : false

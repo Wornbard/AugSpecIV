@@ -1,0 +1,25 @@
+experiment_name : dfiv_zx1d
+
+override hydra/job_logging: colorlog
+override hydra/hydra_logging: colorlog
+
+dir_suffix : ${experiment_name}/${hydra:runtime.choices.cm_model}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+multirun_dir_suffix : ${experiment_name}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+multirun_subdir : d_${dataset_zxy.d}/svs_${dataset_zxy.svs}/sz${dataset_zxy.key_z}sx${dataset_zxy.key_x}/cminmax_${dataset_zxy.cmin_to_max}/n_features_${cm_model.feature_num}/lam1_${loss.lam_1}/lam2_${loss.lam_2}/${hydra.job.num}
+
+hydra: 
+  run:
+    dir: experiments/outputs/${dir_suffix}
+  sweep:
+    dir: experiments/multirun/${multirun_dir_suffix}
+    subdir: ${multirun_subdir}
+
+
+defaults:
+  - dataset_zxy : true_cm_Y
+  - cm_model: xplussin_dfiv
+  - loss : dfiv_loss
+  - metrics : dfiv_metrics
+  - optimization : dfiv_opt_zx1d
+  - logging : fast_logging 
+  - _self_

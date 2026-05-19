@@ -1,0 +1,36 @@
+d : 10
+sv_rate : linear
+svs : 1.0
+key_x : 0
+key_z : 1
+key_y : 2
+sv_normalisation : adaptive
+cmin_to_max : 1.0
+
+
+common_data_prefix: experiments/datasets/d_${dataset_zxy.d}/sv_rate_${dataset_zxy.sv_rate}/svs_${dataset_zxy.svs}/svnorm_${dataset_zxy.sv_normalisation}/sz${dataset_zxy.key_z}sx${dataset_zxy.key_x}
+
+zx_path: ${dataset_zxy.common_data_prefix}/ZX_sample.npy
+UX_path: ${dataset_zxy.common_data_prefix}/UX.npy
+UZ_path: ${dataset_zxy.common_data_prefix}/UZ.npy
+svs_path: ${dataset_zxy.common_data_prefix}/svs.npy
+data:
+  _target_ : datasets.utils.augment_ZX1d
+  key : 
+    _target_ : jax.random.key
+    seed : ${dataset_zxy.key_y}
+  zx : 
+    _target_: datasets.utils.load_saved_ZX
+    path : ${dataset_zxy.zx_path}
+  h0_phi_coeffs : 
+    _target_ : datasets.utils.linear_coeffs
+    cmin_to_max : ${dataset_zxy.cmin_to_max}
+    d : ${dataset_zxy.d}
+  var : 0.1
+  true_cm : 
+    _target_ : datasets.utils.load_sin_basis_cm
+    UX_path : ${dataset_zxy.UX_path}
+    UZ_path : ${dataset_zxy.UZ_path}
+    svs_path : ${dataset_zxy.svs_path}
+
+  

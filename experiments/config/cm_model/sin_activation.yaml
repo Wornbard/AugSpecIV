@@ -1,0 +1,35 @@
+feature_num : 10
+model:
+  _target_ : networks.features.CMOperator
+  phi:
+    _target_ : networks.features.PhiSin
+    dim_x : 1
+    rngs:
+      _target_: flax.nnx.Rngs
+      default : 0
+    dims : 
+      - 50
+      - ${cm_model.feature_num}
+    stds : [8,0.1]
+    bias : false
+  mu:
+    _target_ : networks.features.MuSin
+    dim_z : 1
+    rngs:
+      _target_: flax.nnx.Rngs
+      default: 1
+    dims : 
+      - 50
+      - ${cm_model.feature_num}
+    stds : [8,0.1]
+    bias : false
+  linear:
+    _target_ : networks.features.DiagLayer
+    dim : ${cm_model.feature_num}
+    rngs: None
+    diagonal:
+      _target_ : jax.numpy.ones
+      shape : ${cm_model.feature_num}
+
+
+    

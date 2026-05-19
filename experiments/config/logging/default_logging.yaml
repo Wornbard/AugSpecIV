@@ -1,0 +1,6 @@
+checkpoint_freq : 1000
+checkpoint_dir : ${hydra:runtime.output_dir}/checkpoints/
+metric_freq : 100
+writer : 
+  _target_ : torch.utils.tensorboard.SummaryWriter
+  log_dir : ${hydra:runtime.output_dir}/tensorboard/

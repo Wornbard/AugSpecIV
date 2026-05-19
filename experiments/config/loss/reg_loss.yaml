@@ -1,0 +1,6 @@
+_partial_ : true
+_target_ : learning.losses.regression_model_loss
+onb_weight : 1e-6
+reg_weight : 1.0
+reg_delta : 0.0
+center : false

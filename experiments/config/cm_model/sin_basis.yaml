@@ -1,0 +1,40 @@
+feature_num : 10
+dims : 
+  - ${cm_model.feature_num}
+stds:
+ - 0.1
+nmax : ${cm_model.feature_num}
+
+model:
+  _target_ : networks.features.CMOperator
+  phi:
+    _target_ : networks.features.PhiSinBasis
+    dim_x : 1
+    rngs:
+      _target_: flax.nnx.Rngs
+      default : 0
+    dims : ${cm_model.dims}
+    stds : ${cm_model.stds}
+    bias : false
+    nmax : ${cm_model.nmax}
+  mu:
+    _target_ : networks.features.MuSinBasis
+    dim_z : 1
+    rngs:
+      _target_: flax.nnx.Rngs
+      default: 1
+    dims : ${cm_model.dims}
+    stds : ${cm_model.stds}
+    bias : false
+    nmax : ${cm_model.nmax}
+  linear:
+    _target_ : networks.features.GeneralLayer
+    dim_z : ${cm_model.feature_num}
+    dim_x : ${cm_model.feature_num}
+    rngs: None
+    weights:
+      _target_ : jax.numpy.eye
+      N : ${cm_model.feature_num}
+
+
+    
